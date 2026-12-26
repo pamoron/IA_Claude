@@ -10,7 +10,8 @@ sesión o con otro asistente. Actualizado tras cerrar las fases 1, 2 y 3.
 Aplicación Android nativa (**Kotlin, Jetpack Compose, Material 3, MVVM,
 StateFlow, Navigation Compose, DataStore**) para calcular el coste y el tiempo
 de una recarga de coche eléctrico junto a un cargador público. Interfaz en
-español, sin internet, sin registro y sin permisos.
+español y sin registro. Usa la cámara solo en el lector OCR e internet solo al
+buscar actualizaciones.
 
 - Repositorio: `pamoron/IA_Claude` (público)
 - Rama de trabajo: **`claude/ev-charging-calculator-b9z2uu`**
@@ -25,7 +26,7 @@ español, sin internet, sin registro y sin permisos.
 | 2 | Comparador de hasta 5 cargadores con puntuación de equilibrio 60/40 | Terminada |
 | 3 | Historial local (editar, eliminar, duplicar, favoritos, 3 ordenaciones) | Terminada |
 | 3b | **Varios perfiles de vehículo** | **Pendiente** |
-| 4 | Lectura del precio y la potencia con la cámara (OCR) | Solo propuesta |
+| 4 | Lectura del precio y la potencia con la cámara (OCR) | Código integrado; sin validar en un móvil |
 
 Cuatro pantallas conectadas por `ui/navigation/AppNavigation.kt`: calculadora
 (inicio), comparador, historial y ajustes. Pie de página común en todas.
@@ -110,6 +111,10 @@ Sin implementar. Plan en el README: ML Kit Text Recognition v2 + CameraX, todo
 en el dispositivo, con confirmación manual obligatoria de lo leído.
 
 ### Deuda técnica conocida
+
+- El buscador de actualizaciones no puede encontrar ninguna: consulta
+  `releases/latest`, que omite las versiones preliminares, y el flujo publica
+  `apk-ultima` como preliminar y con una etiqueta sin número de versión.
 
 - `ComparatorScreen.kt` mantiene su propio diálogo de formulario privado; el
   historial ya usa el compartido `ui/common/ChargerFormDialog.kt`. Conviene que

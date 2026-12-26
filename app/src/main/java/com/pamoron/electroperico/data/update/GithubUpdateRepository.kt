@@ -31,7 +31,7 @@ class GithubUpdateRepository(private val context: Context) {
             }
             try {
                 if (connection.responseCode !in 200..299) return@runCatching UpdateCheckResult.Unavailable
-                val root = Json.parseToJsonElement(response.inputStream.bufferedReader().readText()).jsonObject
+                val root = Json.parseToJsonElement(connection.inputStream.bufferedReader().readText()).jsonObject
                 val version = root["tag_name"]?.jsonPrimitive?.content.orEmpty().removePrefix("v")
                 val apk = root["assets"]?.jsonArray
                     ?.firstOrNull { it.jsonObject["name"]?.jsonPrimitive?.content == "Electro_Perico.apk" }

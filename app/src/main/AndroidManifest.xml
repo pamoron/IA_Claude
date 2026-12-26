@@ -6,8 +6,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!--
-      La cámara es opcional y se usa solo para leer texto localmente. No hay
-      conexión a internet ni registro de usuario.
+      La cámara es opcional y se usa solo para leer texto localmente. Internet se
+      usa solo al buscar actualizaciones en GitHub. No hay registro de usuario.
     -->
 
     <application
